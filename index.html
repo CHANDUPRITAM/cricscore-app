@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cricscore – Live Cricket Scoring &amp; Broadcast App (Android APK)</title>
+<meta name="description" content="Cricscore lets you score cricket matches ball by ball and share the live score with a code. Free Android app, direct APK download.">
+<meta name="theme-color" content="#0b4f2c">
+<meta property="og:title" content="Cricscore – Live Cricket Scoring &amp; Broadcast App">
+<meta property="og:description" content="Score matches ball by ball and share the live score with a code. Direct APK download for Android.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --green: #0b4f2c;
+    --green-2: #137a43;
+    --accent: #f2b705;
+    --bg: #f3f7f4;
+    --card: #ffffff;
+    --text: #14221a;
+    --muted: #5a6b61;
+    --line: #dbe5de;
+    --chip: #e3f3e9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1511;
+      --card: #16211b;
+      --text: #e8f1ea;
+      --muted: #9db0a4;
+      --line: #25352c;
+      --chip: #1d3a29;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  a { color: var(--green-2); }
+  @media (prefers-color-scheme: dark) { a { color: #6fd39a; } }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
+  header.top {
+    background: var(--green);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: .2px; display: flex; gap: 8px; align-items: center; }
+  nav a { color: #fff; text-decoration: none; margin-left: 16px; font-size: .92rem; opacity: .92; }
+  nav a:hover { opacity: 1; text-decoration: underline; }
+  .hero {
+    background: linear-gradient(160deg, #0b4f2c 0%, #137a43 100%);
+    color: #fff;
+    padding: 54px 0 60px;
+  }
+  .hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); margin: 0 0 10px; line-height: 1.15; }
+  .hero p.lead { font-size: 1.12rem; max-width: 640px; margin: 0 0 6px; opacity: .96; }
+  .hero p.hi { font-size: 1rem; max-width: 640px; margin: 0 0 24px; opacity: .88; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: #1a1a1a; text-decoration: none;
+    font-weight: 800; padding: 14px 24px; border-radius: 14px; font-size: 1.05rem;
+    box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  }
+  .btn:hover { filter: brightness(1.05); }
+  .btn.small { padding: 9px 16px; font-size: .92rem; border-radius: 10px; box-shadow: none; }
+  .hero .meta { margin-top: 14px; font-size: .92rem; opacity: .9; }
+  section { padding: 44px 0 8px; }
+  h2 { font-size: 1.6rem; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px;
+  }
+  .card h3 { margin: 6px 0 4px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .ico { font-size: 1.6rem; }
+  ol.steps { padding-left: 20px; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  .hi-text { color: var(--muted); font-size: .92rem; display: block; }
+  .note {
+    background: var(--chip); border-radius: 12px; padding: 12px 14px; margin-top: 14px; font-size: .94rem;
+  }
+  .ver {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+  }
+  .ver .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+  .ver h3 { margin: 0; font-size: 1.1rem; }
+  .badge { background: var(--accent); color: #1a1a1a; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 99px; margin-left: 8px; vertical-align: middle; }
+  .ver .when { color: var(--muted); font-size: .88rem; }
+  .ver pre { white-space: pre-wrap; word-break: break-word; font-family: inherit; margin: 10px 0 0; color: var(--muted); font-size: .92rem; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { margin: 8px 0 2px; color: var(--muted); }
+  .shots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+  .shots img { height: 380px; border-radius: 16px; border: 1px solid var(--line); flex: 0 0 auto; }
+  footer { margin-top: 50px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span>🏏</span> Cricscore</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#versions">Versions</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Score cricket live.<br>Share it with one code.</h1>
+    <p class="lead">Cricscore is a free Android app to score matches ball by ball and let anyone follow the live score, scorecard, shots and graphs.</p>
+    <p class="hi">क्रिकेट मैच का स्कोर बॉल-दर-बॉल दर्ज करें और एक कोड से लाइव शेयर करें।</p>
+    <a id="download-btn" class="btn" href="#versions">⬇ Download APK</a>
+    <div class="meta" id="hero-meta">Android 7.0 or newer • Direct APK download</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section id="features">
+    <h2>Features</h2>
+    <p class="sub">Everything a local match needs, in one app.</p>
+    <div class="grid" id="feature-grid"></div>
+  </section>
+
+  <section id="shots-section" style="display:none">
+    <h2>Screenshots</h2>
+    <p class="sub">A look inside the app.</p>
+    <div class="shots" id="shots"></div>
+  </section>
+
+  <section id="install">
+    <h2>How to install</h2>
+    <p class="sub">Takes about a minute.</p>
+    <div class="card">
+      <ol class="steps">
+        <li>Tap <b>Download APK</b> above and wait for the download to finish.
+          <span class="hi-text">ऊपर "Download APK" दबाएँ और डाउनलोड पूरा होने दें।</span></li>
+        <li>Open the downloaded file. If Android asks, allow <b>Install unknown apps</b> for your browser or file manager.
+          <span class="hi-text">फ़ाइल खोलें। अगर पूछे, तो ब्राउज़र या फ़ाइल मैनेजर को "अज्ञात ऐप इंस्टॉल" की अनुमति दें।</span></li>
+        <li>If you see <b>"App scan recommended"</b>, tap <b>Scan app</b> (or <b>Install without scanning</b>).
+          <span class="hi-text">अगर "App scan recommended" दिखे, तो "Scan app" या "Install without scanning" दबाएँ।</span></li>
+        <li>Open Cricscore, sign up as an Admin and verify your email to start live matches. Spectators only need the match code.
+          <span class="hi-text">ऐप खोलकर Admin बनें और ईमेल वेरिफ़ाई करें। दर्शकों को सिर्फ़ मैच कोड चाहिए।</span></li>
+      </ol>
+      <div class="note"><b>Updating?</b> Install the new APK over the old one. Do not uninstall first, so your saved matches stay on the phone.</div>
+    </div>
+  </section>
+
+  <section id="versions">
+    <h2>Versions</h2>
+    <p class="sub">Latest release first. Older versions stay available.</p>
+    <div id="versions-list"><div class="card">Loading versions…</div></div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <details>
+      <summary>Why does Android say "App scan recommended"?</summary>
+      <p>Cricscore is shared as a direct APK, not through Google Play, so Google Play Protect may offer to scan a new APK it has not seen before. You can tap "Scan app" or "Install without scanning".</p>
+    </details>
+    <details>
+      <summary>"App not installed" – what should I do?</summary>
+      <p>This usually means an older copy of the app signed differently is already on the phone. Uninstalling it fixes the problem, but matches saved only on that phone will be removed, so share or note down important scorecards first.</p>
+    </details>
+    <details>
+      <summary>Do I need an account?</summary>
+      <p>Admins sign up with email or Google and verify their email before going live. Spectators can follow a match with just its code, with no login.</p>
+    </details>
+    <details>
+      <summary>Do I need internet?</summary>
+      <p>Yes, to start a live match and to watch one. Your internet connection is checked before a match can start.</p>
+    </details>
+    <details>
+      <summary>Is it free? Are there ads?</summary>
+      <p>The app is free and shows ads (served by Start.io).</p>
+    </details>
+    <details>
+      <summary>What data is stored?</summary>
+      <p>Admin accounts and the matches you share live are stored in Google Firebase so that spectators can see them.</p>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div id="foot-line">Made by CHANDU PRITAM. Cricscore is an independent app and is not affiliated with any cricket board, league or team.</div>
+    <div id="foot-contact"></div>
+  </div>
+</footer>
+
+<script>
+/* ================== EDIT THIS PART ================== */
+var CONFIG = {
+  appName: "Cricscore",
+  developer: "CHANDU PRITAM",
+  // The PUBLIC GitHub repository where you upload APKs under Releases:
+  githubOwner: "CHANDUPRITAM",
+  githubRepo: "cricscore-app",
+  // The APK file name you attach to every release:
+  apkFileName: "Cricscore.apk",
+  // Optional: shown in the footer if not empty, e.g. "you@example.com"
+  contactEmail: ""
+};
+/* ==================================================== */
+
+var FEATURES = [
+  { i: "📡", t: "Live share code", d: "Every live match gets a short code. Anyone can follow the score in real time, no login needed." },
+  { i: "🏏", t: "Ball-by-ball scoring", d: "Runs, wickets, wides, no-balls, byes and leg-byes, with undo, swap strike and retire." },
+  { i: "📋", t: "Full scorecard & overs", d: "Batting and bowling cards, fall of wickets and an over-by-over timeline." },
+  { i: "🎯", t: "Shots & graphs", d: "Wagon wheel, ball-by-ball shot log, Manhattan, worm graph and run breakdown." },
+  { i: "👥", t: "Teams & players", d: "Save teams and players with photos. Take a photo or pick one, then crop it to a circle." },
+  { i: "📈", t: "Player career", d: "See each player's matches, runs, wickets and match-by-match history across games." },
+  { i: "✅", t: "Completed matches", d: "Finished matches stay available to everyone. Admins can upload older matches from their phone." },
+  { i: "⚙️", t: "Flexible rules", d: "5 to 50 overs, 2 to 15 players per team, and wide / no-ball run rules you control." },
+  { i: "🔒", t: "Admin-only scoring", d: "Only the admin who created a match can update it. Email verification is required to go live." }
+];
+
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function releasesPage() {
+  return "https://github.com/" + CONFIG.githubOwner + "/" + CONFIG.githubRepo + "/releases";
+}
+function latestApkLink() {
+  return releasesPage() + "/latest/download/" + CONFIG.apkFileName;
+}
+
+function renderFeatures() {
+  var grid = document.getElementById("feature-grid");
+  FEATURES.forEach(function (f) {
+    var c = el("div", "card");
+    c.appendChild(el("div", "ico", f.i));
+    c.appendChild(el("h3", "", f.t));
+    c.appendChild(el("p", "", f.d));
+    grid.appendChild(c);
+  });
+}
+
+function renderFooter() {
+  var foot = document.getElementById("foot-line");
+  foot.textContent = "Made by " + CONFIG.developer + ". " + CONFIG.appName +
+    " is an independent app and is not affiliated with any cricket board, league or team.";
+  if (CONFIG.contactEmail) {
+    var box = document.getElementById("foot-contact");
+    box.appendChild(document.createTextNode("Contact: "));
+    var a = el("a", "", CONFIG.contactEmail);
+    a.href = "mailto:" + CONFIG.contactEmail;
+    box.appendChild(a);
+  }
+}
+
+function formatSize(bytes) {
+  if (!bytes) return "";
+  return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+}
+
+function renderVersions(releases) {
+  var box = document.getElementById("versions-list");
+  box.textContent = "";
+  var shown = 0;
+  var latestMarked = false;
+
+  releases.forEach(function (r) {
+    var apk = (r.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+    if (!apk) return;
+    shown++;
+
+    var card = el("div", "ver");
+    var row = el("div", "row");
+    var left = el("div");
+    var h = el("h3", "", r.name && r.name.trim() ? r.name : r.tag_name);
+    if (!latestMarked && !r.prerelease) {
+      var b = el("span", "badge", "LATEST");
+      h.appendChild(b);
+      latestMarked = true;
+      var hero = document.getElementById("download-btn");
+      hero.href = apk.browser_download_url;
+      var meta = document.getElementById("hero-meta");
+      meta.textContent = "Version " + r.tag_name + (apk.size ? " • " + formatSize(apk.size) : "") +
+        " • Android 7.0 or newer • Direct APK download";
+    }
+    left.appendChild(h);
+    var when = "";
+    try { when = new Date(r.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }); } catch (e) {}
+    var info = [when, formatSize(apk.size)].filter(Boolean).join(" • ");
+    left.appendChild(el("div", "when", info));
+    row.appendChild(left);
+
+    var dl = el("a", "btn small", "⬇ Download");
+    dl.href = apk.browser_download_url;
+    row.appendChild(dl);
+    card.appendChild(row);
+
+    var body = (r.body || "").trim();
+    if (body) {
+      if (body.length > 700) body = body.slice(0, 700) + "…";
+      card.appendChild(el("pre", "", body));
+    }
+    box.appendChild(card);
+  });
+
+  if (!shown) {
+    box.appendChild(el("div", "card", "No APK has been published yet. Please check back soon."));
+  }
+}
+
+function loadVersions() {
+  var url = "https://api.github.com/repos/" + CONFIG.githubOwner + "/" + CONFIG.githubRepo + "/releases?per_page=30";
+  fetch(url, { headers: { "Accept": "application/vnd.github+json" } })
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (list) {
+      renderVersions(list.filter(function (r) { return !r.draft; }));
+    })
+    .catch(function () {
+      var box = document.getElementById("versions-list");
+      box.textContent = "";
+      var c = el("div", "card");
+      c.appendChild(document.createTextNode("Could not load the version list right now. "));
+      var a = el("a", "", "Open all releases");
+      a.href = releasesPage();
+      c.appendChild(a);
+      c.appendChild(document.createTextNode("."));
+      box.appendChild(c);
+    });
+}
+
+// Optional screenshots: put images named 1.jpg ... 8.jpg inside a folder called "screens"
+function loadScreenshots() {
+  var holder = document.getElementById("shots");
+  var section = document.getElementById("shots-section");
+  for (var n = 1; n <= 8; n++) {
+    (function (num) {
+      var img = new Image();
+      img.alt = "Cricscore screenshot " + num;
+      img.loading = "lazy";
+      img.onload = function () {
+        holder.appendChild(img);
+        section.style.display = "";
+      };
+      img.src = "screens/" + num + ".jpg";
+    })(n);
+  }
+}
+
+document.getElementById("download-btn").href = latestApkLink();
+renderFeatures();
+renderFooter();
+loadVersions();
+loadScreenshots();
+</script>
+</body>
+</html>
